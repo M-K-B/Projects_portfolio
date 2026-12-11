@@ -6,8 +6,10 @@ import portraitMotion from './assets/cartoon-michael-animation.webp';
 import './App.css';
 
 const skills = [
-  ['Web', 'I use React to build the case management and route planning screens in NetCase.'],
-  ['Mobile', 'I use React Native and Expo to build the workout log in Lift Log and the food diary in Cal Note.'],
+  ['Programming languages', 'TypeScript, JavaScript, Python, C#'],
+  ['Cloud & hosting', 'Cloudflare, Vercel, Supabase, Convex, GitHub Pages'],
+  ['CI/CD', 'GitHub Actions'],
+  ['Containers', 'Docker'],
 ];
 
 function Masthead() {
@@ -105,13 +107,12 @@ function Profile() {
           </div>
         </div>
         <div id="skills" className="skills">
-          <p className="eyebrow">Practice</p>
-          <h2>How I use TypeScript.</h2>
+          <h2>Skills</h2>
           <dl>
-            {skills.map(([name, items]) => (
-              <div key={name}>
-                <dt>{name}</dt>
-                <dd>{items}</dd>
+            {skills.map(([category, tools]) => (
+              <div key={category}>
+                <dt>{category}</dt>
+                <dd>{tools}</dd>
               </div>
             ))}
           </dl>
