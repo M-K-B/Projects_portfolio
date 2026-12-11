@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Restore a manual choice before the first paint; otherwise follow the device.
+      try {
+        const theme = localStorage.getItem('mb-portfolio-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch { /* Storage may be disabled. */ }
+    </script>
     <meta name="description" content="Michael Bradshaw — Country Software Engineer at IKEA, building across mobile, web and backend." />
     <meta name="theme-color" content="#f8f6f1" />
     <title>Michael Bradshaw — Software Engineer</title>

@@ -62,7 +62,7 @@ export const projects = [
     deployment: 'Not deployed',
     description:
       'Lift Log (IRONLOG) records sets, reps and plate calculations as you train. Save a routine to repeat next week, or review sessions and hours in the progress ledger.',
-    tags: ['React Native', 'TypeScript', 'Expo', 'Convex', 'Flutter'],
+    tags: ['React Native', 'TypeScript', 'Expo', 'Convex'],
     codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     sampleData: true,
     screenshots: [liftlogPlates, liftlogSession, liftlogProgress, liftlogHistory, liftlogSaved],

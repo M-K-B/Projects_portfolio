@@ -1,5 +1,6 @@
 import PixelJourney from './PixelJourney';
 import ProjectLibrary from './ProjectLibrary';
+import ThemeSelect from './ThemeSelect';
 import portrait from './assets/cartoon-michael.webp';
 import portraitMotion from './assets/cartoon-michael-animation.webp';
 import './App.css';
@@ -26,6 +27,7 @@ function Masthead() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
+        <ThemeSelect />
       </div>
     </header>
   );
