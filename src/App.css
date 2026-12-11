@@ -456,12 +456,11 @@ footer a:hover {
   grid-column: span 8;
   grid-row: span 3;
 }
-.tile-contact-sheet .gallery {
-  grid-template-columns: 1fr 1fr;
+.tile-contact-sheet .gallery, .tile-compact .gallery {
+  grid-template-columns: repeat(2, minmax(0, 172px));
+  justify-content: center;
   margin-block: auto;
 }
-.tile-contact-sheet .gallery button:nth-child(2) { grid-row: span 2; }
-.tile-contact-sheet .gallery button:last-child { grid-column: 1/-1; }
 .tile-contact-sheet .gallery img { aspect-ratio: auto; }
 .tile-compact { grid-column: span 4; }
 .tile-compact h3 { font-size: clamp(1.55rem, 2.3vw, 2.4rem); }
@@ -478,8 +477,6 @@ footer a:hover {
   .tile-wide .gallery button:first-child { grid-column: 1/-1; grid-row: auto; width: min(68%, 220px); justify-self: center; }
   .gallery.landscape { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .landscape button:first-child, .landscape button:last-child { grid-column: 1/-1; grid-row: auto; }
-  .tile-contact-sheet .gallery { grid-template-columns: 1fr; }
-  .tile-contact-sheet .gallery button:nth-child(2) { grid-row: auto; }
 }
 .shot-dialog {
   max-width: min(94vw, 1320px);

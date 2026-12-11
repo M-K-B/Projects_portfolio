@@ -20,8 +20,8 @@ function Masthead() {
           <span>Michael Bradshaw</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#projects">Work</a>
           <a href="#journey">Experience</a>
+          <a href="#projects">Work</a>
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
@@ -159,8 +159,8 @@ export default function App() {
       <Masthead />
       <main id="main">
         <Introduction />
-        <ProjectLibrary />
         <PixelJourney />
+        <ProjectLibrary />
         <Profile />
         <Contact />
       </main>

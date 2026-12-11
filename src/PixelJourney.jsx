@@ -1,26 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPixelScene, sceneDuration } from './pixelScene';
+import { graduationStill } from './graduationScene';
 
 const scenes = {
   river: {
     period: '2018–2022',
-    title: 'Customer Service Agent',
+    title: 'Customer Service Assistant',
     org: 'Uber Boat',
-    story: 'On the Thames piers, I helped passengers tap in, find their boat and board through the gate.',
+    story: 'I guided passengers on board and radioed fleet control to keep boats running on time.',
   },
   desk: {
     period: '2022–2023',
-    title: 'Customer Service Desk',
+    title: 'Customer Service Relations',
     org: 'IKEA',
-    story:
-      'At the returns desk, I worked face to face with customers to resolve problems with their purchases.',
+    story: 'I processed returns and refunds and answered questions about deliveries and spare parts.',
   },
   collect: {
     period: '2024–2026',
-    title: 'Customer Service Admin',
+    title: 'Customer Resolution Specialist',
     org: 'IKEA',
-    story:
-      'Behind the desk, I handled casework, spare parts and collections, moving between the stock area and the systems that kept orders on track.',
+    story: 'I coordinated collections and deliveries, tracked failed deliveries in Excel and built workflows in Power Automate. I sent spare parts via Royal Mail and IKEA vans and helped out in recovery, returns and checkouts.',
   },
   code: {
     period: 'Present',
@@ -32,13 +31,13 @@ const scenes = {
     period: '2020–2024',
     title: 'BSc Computing',
     org: 'Coventry University',
-    story: 'I studied Computing alongside my work at the pier and the service desk.',
+    story: 'I studied Computing alongside my customer service roles at Uber Boat and IKEA.',
   },
   grad: {
     period: '2024',
     title: 'Graduation',
     org: 'Coventry University',
-    story: 'I graduated with a 2:1 in Computing, the same year I moved into service administration.',
+    story: 'I graduated from Coventry University with a 2:1 in Computing.',
   },
 };
 const employment = ['river', 'desk', 'collect', 'code'];
@@ -76,7 +75,7 @@ export default function PixelJourney() {
   useEffect(() => {
     const state = clock.current;
     if (state.scene !== selected) Object.assign(state, { scene: selected, time: 0 });
-    const still = selected === 'collect' ? 11 : 2;
+    const still = { collect: 11, grad: graduationStill }[selected] ?? 2;
     const paint = () => renderer.current?.(selected, reduced ? still : state.time);
     paint();
     if (!playing || !visible) return;
@@ -165,7 +164,7 @@ export default function PixelJourney() {
               <div className="education-track">{education.map(entry)}</div>
             </div>
             <p className="timeline-footnote">
-              My degree ran in parallel with work, from the Uber Boat years to IKEA admin in 2024.
+              I studied in Coventry on weekdays and took the train back to London for weekend shifts.
             </p>
           </div>
         </div>

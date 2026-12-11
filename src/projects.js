@@ -1,28 +1,31 @@
 // ─── Hutano screenshots (iOS app) ───
-import hutanoRings from './assets/hutano-rings.webp';
-import hutanoMacros from './assets/hutano-macros.webp';
-import hutanoActivities from './assets/hutano-activities.webp';
-import hutanoLeaderboard from './assets/hutano-leaderboard.webp';
+import hutanoToday from './assets/mobile/hut-today.webp';
+import hutanoRoutes from './assets/mobile/hut-routes.webp';
+import hutanoActivities from './assets/mobile/hut-activity.webp';
+import hutanoWorkout from './assets/mobile/hut-workout.webp';
 // ─── NetCase screenshots (web app) ───
 import netcaseCases from './assets/netcase-demo-cases.webp';
 import netcaseTeam from './assets/netcase-demo-team.webp';
 import netcaseRouting from './assets/netcase-demo-routing.webp';
 import netcaseTracking from './assets/netcase-demo-tracking.webp';
 // ─── RightBudget screenshots (SwiftUI app) ───
-import rightbudgetHome from './assets/rightbudget-home.png';
-import rightbudgetSpending from './assets/rightbudget-spending.png';
-import rightbudgetBills from './assets/rightbudget-bills.png';
-import rightbudgetDebt from './assets/rightbudget-debt.png';
+import rightbudgetHome from './assets/mobile/budget-home.webp';
+import rightbudgetSpending from './assets/mobile/budget-spending.webp';
+import rightbudgetBills from './assets/mobile/budget-bills.webp';
+import rightbudgetDebt from './assets/mobile/budget-debt.webp';
 // ─── Lift Log (IRONLOG) screenshots (React Native app) ───
-import liftlogPlates from './assets/liftlog-barbell.webp';
-import liftlogSession from './assets/liftlog-sets.webp';
-import liftlogProgress from './assets/liftlog-ledger.webp';
-import liftlogHistory from './assets/liftlog-history.webp';
-import liftlogSaved from './assets/liftlog-routines.webp';
+import liftlogPlates from './assets/mobile/lift-plates.webp';
+import liftlogSession from './assets/mobile/lift-recap.webp';
+import liftlogProgress from './assets/mobile/lift-progress.webp';
+import liftlogHistory from './assets/mobile/lift-history.webp';
+import liftlogSaved from './assets/mobile/lift-saved.webp';
 // ─── Cal Note screenshots (React Native app) ───
-import calnoteDiary from './assets/calnote-diary.webp';
-import calnoteFoods from './assets/calnote-foods.webp';
-import calnoteTrends from './assets/calnote-trends.webp';
+import calnoteDiary from './assets/mobile/cal-today.webp';
+import calnoteFoods from './assets/mobile/cal-food.webp';
+import calnoteTrends from './assets/mobile/cal-trends.webp';
+import parkingSession from './assets/mobile/parking-session.webp';
+import parkingSpaces from './assets/mobile/parking-spaces.webp';
+
 export const projects = [
   {
     title: 'NetCase',
@@ -39,10 +42,12 @@ export const projects = [
   },
   {
     title: 'RightBudget',
-    status: 'In progress',
+    status: 'Complete',
+    deployment: 'Not deployed',
+    sampleData: true,
     description:
-      'A native iOS budgeting app that shows what’s safe to spend after bills. Track spending by category, set an emergency fund target and compare debt payoff strategies. Built with SwiftUI and shipped to TestFlight.',
-    tags: ['Swift', 'SwiftUI', 'iOS', 'Charts', 'TestFlight'],
+      'A native iOS budgeting app that shows what’s safe to spend after bills. Track spending by category, see which bills fall due before payday and compare debt payoff strategies.',
+    tags: ['Swift', 'SwiftUI', 'iOS', 'Charts'],
     codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     screenshot: rightbudgetHome,
     // Home safe-to-spend → spending donut → bills week strip → debt projection
@@ -53,7 +58,8 @@ export const projects = [
   },
   {
     title: 'Lift Log',
-    status: 'In progress',
+    status: 'Complete',
+    deployment: 'Not deployed',
     description:
       'Lift Log (IRONLOG) records sets, reps and plate calculations as you train. Save a routine to repeat next week, or review sessions and hours in the progress ledger.',
     tags: ['React Native', 'TypeScript', 'Expo', 'Convex', 'Flutter'],
@@ -66,7 +72,8 @@ export const projects = [
   },
   {
     title: 'Cal Note',
-    status: 'In progress',
+    status: 'Complete',
+    deployment: 'Not deployed',
     description:
       'A food diary for quick entries, portion adjustments and calorie trends. One account connects Cal Note, Lift Log and Hutano through a shared Convex backend.',
     tags: ['React Native', 'Expo', 'TypeScript', 'Convex'],
@@ -79,13 +86,14 @@ export const projects = [
   },
   {
     title: 'Hutano',
-    status: 'In progress',
+    status: 'Complete',
+    deployment: 'Not deployed',
     description:
-      'Hutano brings steps, nutrition and workouts into one daily overview. Track an outdoor session with GPS, review your activity streak or compare step counts with friends. These close-ups show the dashboard and friends leaderboard.',
+      'Hutano brings outdoor activity and strength training into one journal. Follow weekly distance and step totals, revisit the GPS trace of a run or ride, and check sets and reps from Lift Log.',
     tags: ['React Native', 'Expo', 'TypeScript', 'Mapbox'],
     codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     sampleData: true,
-    screenshots: [hutanoRings, hutanoLeaderboard, hutanoMacros, hutanoActivities],
+    screenshots: [hutanoToday, hutanoRoutes, hutanoActivities, hutanoWorkout],
     media: 'phones',
     type: 'Mobile · Cross-platform',
     tile: 'contact-sheet',
@@ -103,11 +111,12 @@ export const projects = [
   {
     title: '.NET MAUI Parking App',
     status: 'Complete',
+    deployment: 'Not deployed',
     description:
       'Online parking application built with .NET MAUI, integrating Supabase for authentication, data storage, and real-time updates. Targets a seamless cross-platform mobile experience.',
     tags: ['.NET MAUI', 'Supabase', 'C#', 'Cross-platform'],
     demoUrl: 'https://youtu.be/RI6kMXlcTUk',
-    screenshot: null,
+    screenshots: [parkingSession, parkingSpaces],
     type: 'Mobile · Cross-platform',
   },
   {

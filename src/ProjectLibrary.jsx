@@ -3,10 +3,11 @@ import { projects } from './projects';
 
 const screenshotNames = {
   RightBudget: ['Overview', 'Spending', 'Bills', 'Debt'],
-  'Lift Log': ['105 kg barbell · Flutter', 'Weights & reps', 'Progress ledger', 'Session history', 'Saved routines'],
-  'Cal Note': ['Food diary', 'Food library', '30-day trends'],
+  'Lift Log': ['105 kg barbell', 'Session recap', 'Estimated max & records', 'Session history', 'Saved routines'],
+  'Cal Note': ['Today’s diary', 'Log a meal', '7-day intake trends'],
   NetCase: ['Route planning', 'Cases', 'Team', 'Driver tracking'],
-  Hutano: ['Activity rings & streak', 'Step leaderboard', 'Macro breakdown', 'Logged activities'],
+  Hutano: ['Weekly distance & steps', 'Saved GPS routes', 'Activity log', 'Workout sets'],
+  '.NET MAUI Parking App': ['Active parking timer · demo', 'Parking availability · demo'],
 };
 
 export default function ProjectLibrary() {
@@ -43,7 +44,11 @@ export default function ProjectLibrary() {
                   {project.sampleData && ' · Sample data'}
                 </p>
                 <h3>{project.title}</h3>
-                {project.status && <span className="project-status" data-status={project.status}>{project.status}</span>}
+                {project.status && (
+                  <span className="project-status" data-status={project.status}>
+                    {project.status}{project.deployment && ` · ${project.deployment}`}
+                  </span>
+                )}
               </header>
               {project.screenshots && (
                 <div

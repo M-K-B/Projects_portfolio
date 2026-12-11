@@ -1,5 +1,7 @@
+import { drawGraduation, graduationDuration } from './graduationScene.js';
+
 // Artwork and timed routines adapted from Michael at work pixel (3).html.
-const durations = { river: 12.6, collect: 15 };
+const durations = { river: 12.6, collect: 15, grad: graduationDuration };
 export const sceneDuration = (key) => durations[key] ?? 8;
 
 export function createPixelScene(C) {
@@ -122,25 +124,27 @@ export function createPixelScene(C) {
     collect: { top: '#2a4d96', sh: '#1f3a73', col: '#2a4d96' },
     code: { top: '#1b1b1f', sh: '#111114', col: '#f2f2f2' },
   };
-  const seg = (x, y, w, h, c) => {
-    r(x - 1, y - 1, w + 2, h + 2, '#1a1010');
-    r(x, y, w, h, c);
+  const outlined = (paint) => (x, y, w, h, c) => {
+    paint(x - 1, y - 1, w + 2, h + 2, '#1a1010');
+    paint(x, y, w, h, c);
   };
+  const seg = outlined(r);
+  const screenPens = { r, seg };
 
-  function drawHead(ox, oy, beanie, blink) {
+  function drawHead(ox, oy, beanie, blink, r) {
     for (let j = 0; j < HEAD.length; j++) {
       const row = beanie && j < BEANIE.length ? BEANIE[j] : HEAD[j];
       for (let i = 0; i < 18; i++) {
         let ch = row[i];
         if (ch === '.') continue;
         if (blink && ch === 'E') ch = j === 8 ? 'k' : 'S';
-        px(ox + i, oy + j, PAL[ch]);
+        r(ox + i, oy + j, 1, 1, PAL[ch]);
       }
     }
     if (!beanie) r(ox + 5, oy + 2, 3, 1, '#2a2120');
   }
 
-  function drawMe(ox, oy, k, f, t, pose = {}) {
+  function drawMe(ox, oy, k, f, t, pose = {}, { r, seg } = screenPens) {
     const O = OUT[k],
       top = O.top;
     // legs
@@ -200,7 +204,7 @@ export function createPixelScene(C) {
     }
     // head
     const blink = t % 3.7 < 0.15;
-    drawHead(ox + 3, oy - 1, k === 'river', blink);
+    drawHead(ox + 3, oy - 1, k === 'river', blink, r);
     if (k === 'grad') {
       r(ox + 5, oy - 2, 14, 5, top);
       r(ox + 5, oy + 2, 14, 1, '#2a2a30');
@@ -232,14 +236,15 @@ export function createPixelScene(C) {
       seg(ox + 20, oy + 6, 3, 3, SK);
       seg(ox + 19, oy + 2, 2, 7, '#111');
     } else if (k === 'grad') {
-      const up = f % 6 < 3 ? 0 : -1;
       seg(ox - 1, oy + 18, 4, 10, top);
       seg(ox, oy + 28, 3, 3, SK);
-      seg(ox + 21, oy + 14, 4, 5, top);
-      seg(ox + 23, oy + 9 + up, 4, 6, top);
-      seg(ox + 24, oy + 5 + up, 3, 3, SK);
-      seg(ox + 21, oy + 3 + up, 9, 2, '#f4ecd8');
-      r(ox + 25, oy + 3 + up, 1, 2, '#b3202e');
+      seg(ox + 20, oy + 18, 4, pose.reach ? 6 : 10, top);
+      if (pose.reach) {
+        seg(ox + 23, oy + 21, 6, 3, top);
+        seg(ox + 29, oy + 21, 3, 3, SK);
+      } else {
+        seg(ox + (pose.carry ? 17 : 21), oy + 27, pose.carry ? 6 : 3, 3, SK);
+      }
     } else if (k === 'code' || pose.pose || k === 'study') {
       const b1 = f % 2,
         b2 = (f + 1) % 2;
@@ -732,66 +737,12 @@ export function createPixelScene(C) {
     px(66, 62, '#edc86b');
   }
 
-  const confetti = Array.from({ length: 46 }, () => ({
-    x: rnd() * 160,
-    y: rnd() * 100,
-    v: 10 + rnd() * 14,
-    p: rnd() * 6,
-    c: ['#ffcf1f', '#ff6b6b', '#38e0c4', '#82aaff', '#ffffff'][Math.floor(rnd() * 5)],
-  }));
-  const clouds = [
-    [20, 10, 1],
-    [70, 6, 0.6],
-    [120, 14, 0.8],
-  ];
-  function grad(t, f) {
-    r(0, 0, W, 62, '#8cc8f0');
-    r(0, 40, W, 22, '#a2d3f3');
-    for (const [x, y, s] of clouds) {
-      const cx = ((x + t * 2 * s) % 190) - 15;
-      circ(cx, y, 3, '#ffffff');
-      circ(cx + 4, y - 1, 4, '#ffffff');
-      circ(cx + 8, y, 3, '#ffffff');
-    }
-    for (let y = 0; y < 10; y++) r(80 - y * 6, 3 + y, y * 12 + 1, 1, y % 3 ? '#e3dacb' : '#d6ccbb');
-    r(8, 13, 144, 3, '#efe8dc');
-    r(10, 16, 140, 46, '#d9cfbf');
-    r(10, 16, 140, 1, '#c4b9a6');
-    r(68, 30, 24, 32, '#4a3c30');
-    r(70, 28, 20, 2, '#4a3c30');
-    r(72, 26, 16, 2, '#4a3c30');
-    r(79, 30, 2, 32, '#3a2e24');
-    for (const x of [20, 38, 56, 98, 116, 134]) {
-      r(x - 1, 16, 8, 2, '#f4eee4');
-      r(x, 18, 6, 42, '#ece4d6');
-      r(x + 4, 18, 2, 42, '#cbbfac');
-      r(x - 1, 58, 8, 2, '#cbbfac');
-    }
-    seg(52, 19, 56, 9, '#1f3a73');
-    txt('CLASS OF 2024', 55, 21, '#ffffff');
-    for (let i = 0; i < 8; i++) {
-      const y = 62 + i * 5;
-      r(0, y, W, 5, i % 2 ? '#cfc5b4' : '#c4b9a6');
-      r(0, y, W, 1, '#e8e0d2');
-    }
-    for (const c of confetti) {
-      const y = (c.y + t * c.v) % 100,
-        x = (c.x + Math.sin(t * 2 + c.p) * 3 + 160) % 160;
-      r(x, y, (f + Math.round(c.p)) % 4 < 2 ? 2 : 1, (f + Math.round(c.p)) % 4 < 2 ? 1 : 2, c.c);
-    }
-    for (const [x0, ph] of [
-      [30, 0],
-      [128, 1.7],
-    ]) {
-      const q = (t * 0.45 + ph) % 2;
-      if (q < 1) {
-        const x = x0 + q * 10,
-          y = 40 - Math.sin(q * Math.PI) * 30;
-        r(x - 3, y, 7, 1, '#141418');
-        r(x - 1, y + 1, 3, 2, '#141418');
-        px(x + 3, y + 1, '#ffcf1f');
-      }
-    }
+  function graduate(cx, feet, scale, f, time, pose) {
+    // Snap both edges to the pixel grid as the graduate approaches the camera.
+    const left = (x) => Math.round(cx + (x - 12) * scale);
+    const top = (y) => Math.round(feet + (y - 40) * scale);
+    const paint = (x, y, w, h, colour) => r(left(x), top(y), left(x + w) - left(x), top(y + h) - top(y), colour);
+    drawMe(0, 0, 'grad', f, time, pose, { r: paint, seg: outlined(paint) });
   }
 
   // A frame is a pure function of level and playback time, including still mode.
@@ -800,6 +751,7 @@ export function createPixelScene(C) {
     tkN = 42 + (Math.floor(time / 2.6) % 958);
     prog = (total * 0.3 + f * 3) % (total + 30);
     if (level === 'study') study(time, f);
+    else if (level === 'grad') drawGraduation(r, graduate, time % graduationDuration);
     else {
       const localTime = time % sceneDuration(level);
       const boarding = level === 'river' ? rivState(localTime) : null;
@@ -808,7 +760,6 @@ export function createPixelScene(C) {
       if (boarding) river(time, f, boarding);
       if (level === 'desk') desk();
       if (level === 'collect') collect();
-      if (level === 'grad') grad(time, f);
       if (level === 'code') codeLv(f);
       r(pose.ox - 2, 89, 28, 2, 'rgba(0,0,0,.35)');
       drawMe(pose.ox, 51, level, f, time, pose);
