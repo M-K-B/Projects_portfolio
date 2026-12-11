@@ -26,6 +26,7 @@ import calnoteTrends from './assets/calnote-trends.webp';
 export const projects = [
   {
     title: 'NetCase',
+    status: 'Complete',
     description:
       'A case management and delivery platform. Office staff resolve customer cases, plan routes by postcode and follow drivers live on a map. Drivers see their assigned jobs and share GPS updates through SignalR.',
     tags: ['C# / .NET', 'React', 'TypeScript', 'SignalR', 'Mapbox', 'PostgreSQL', 'Docker'],
@@ -91,6 +92,7 @@ export const projects = [
   },
   {
     title: 'RESTful Currency API',
+    status: 'Complete',
     description:
       'RESTful API for accessing real-time currency exchange rates. Built with Koa.js and a MySQL database, supporting currency retrieval, conversion, and flexible response formats.',
     tags: ['Node.js', 'Koa.js', 'MySQL', 'REST API'],
@@ -100,7 +102,7 @@ export const projects = [
   },
   {
     title: '.NET MAUI Parking App',
-    status: 'In progress',
+    status: 'Complete',
     description:
       'Online parking application built with .NET MAUI, integrating Supabase for authentication, data storage, and real-time updates. Targets a seamless cross-platform mobile experience.',
     tags: ['.NET MAUI', 'Supabase', 'C#', 'Cross-platform'],
@@ -110,6 +112,7 @@ export const projects = [
   },
   {
     title: 'Heart Rate Sensor',
+    status: 'Complete',
     description:
       'Hardware project integrating an Arduino with Circuit Board 7 and the APDS-9008 light photo sensor. Programmed in C++ to measure and display heart rate data in real time.',
     tags: ['Arduino', 'C++', 'IoT', 'Hardware'],

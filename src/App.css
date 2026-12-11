@@ -337,6 +337,11 @@ footer a:hover {
   font-size: 0.75rem;
   font-weight: 650;
 }
+.project-status[data-status="Complete"] {
+  border-color: #a5b9ac;
+  background: #e7f0e9;
+  color: #2d503c;
+}
 .file-body p {
   color: var(--secondary);
   font-size: 0.98rem;

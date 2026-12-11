@@ -43,7 +43,7 @@ export default function ProjectLibrary() {
                   {project.sampleData && ' · Sample data'}
                 </p>
                 <h3>{project.title}</h3>
-                {project.status && <span className="project-status">{project.status}</span>}
+                {project.status && <span className="project-status" data-status={project.status}>{project.status}</span>}
               </header>
               {project.screenshots && (
                 <div
