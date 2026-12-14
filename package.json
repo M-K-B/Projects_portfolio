@@ -1,5 +1,5 @@
 {
-  "homepage": "http://m-k-b.github.io/Projects_portfolio",
+  "homepage": "https://michaelbradshaw.dev/",
   "name": "porfolio-website",
   "private": true,
   "version": "0.0.0",
@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:cloudflare": "vite build --mode cloudflare",
+    "preview:cloudflare": "vite preview --mode cloudflare",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview",
     "predeploy": "npm run build",

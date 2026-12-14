@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://michaelbradshaw.dev/sitemap.xml
