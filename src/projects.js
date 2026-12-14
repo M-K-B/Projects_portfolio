@@ -31,9 +31,8 @@ export const projects = [
     title: 'NetCase',
     status: 'Complete',
     description:
-      'A case management and delivery platform. Office staff resolve customer cases, plan routes by postcode and follow drivers live on a map. Drivers see their assigned jobs and share GPS updates through SignalR.',
+      'One workspace for the team handling customer cases and the drivers making deliveries.',
     tags: ['C# / .NET', 'React', 'TypeScript', 'SignalR', 'Mapbox', 'PostgreSQL', 'Docker'],
-    codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     liveUrl: 'https://netcase.michaelbradshaw.dev/',
     screenshots: [netcaseRouting, netcaseCases, netcaseTeam, netcaseTracking],
     media: 'grid',
@@ -48,7 +47,6 @@ export const projects = [
     description:
       'A native iOS budgeting app that shows what’s safe to spend after bills. Track spending by category, see which bills fall due before payday and compare debt payoff strategies.',
     tags: ['Swift', 'SwiftUI', 'iOS', 'Charts'],
-    codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     screenshot: rightbudgetHome,
     // Home safe-to-spend → spending donut → bills week strip → debt projection
     screenshots: [rightbudgetHome, rightbudgetSpending, rightbudgetBills, rightbudgetDebt],
@@ -61,9 +59,8 @@ export const projects = [
     status: 'Complete',
     deployment: 'Not deployed',
     description:
-      'Lift Log (IRONLOG) records sets, reps and plate calculations as you train. Save a routine to repeat next week, or review sessions and hours in the progress ledger.',
+      'Choose a target weight and see which plates to load on each side. Log sets, save routines and track your progress between sessions.',
     tags: ['React Native', 'TypeScript', 'Expo', 'Convex'],
-    codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     sampleData: true,
     screenshots: [liftlogPlates, liftlogSession, liftlogProgress, liftlogHistory, liftlogSaved],
     media: 'phones',
@@ -75,9 +72,8 @@ export const projects = [
     status: 'Complete',
     deployment: 'Not deployed',
     description:
-      'A food diary for quick entries, portion adjustments and calorie trends. One account connects Cal Note, Lift Log and Hutano through a shared Convex backend.',
+      'Log a meal, adjust the portion and see how your daily intake compares with the rest of the week.',
     tags: ['React Native', 'Expo', 'TypeScript', 'Convex'],
-    codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     sampleData: true,
     screenshots: [calnoteDiary, calnoteFoods, calnoteTrends],
     media: 'phones',
@@ -91,7 +87,6 @@ export const projects = [
     description:
       'Hutano brings outdoor activity and strength training into one journal. Follow weekly distance and step totals, revisit the GPS trace of a run or ride, and check sets and reps from Lift Log.',
     tags: ['React Native', 'Expo', 'TypeScript', 'Mapbox'],
-    codeUrls: [{ label: 'GitHub', url: 'https://github.com/M-K-B' }],
     sampleData: true,
     screenshots: [hutanoToday, hutanoRoutes, hutanoActivities, hutanoWorkout],
     media: 'phones',
@@ -113,7 +108,7 @@ export const projects = [
     status: 'Complete',
     deployment: 'Not deployed',
     description:
-      'Online parking application built with .NET MAUI, integrating Supabase for authentication, data storage, and real-time updates. Targets a seamless cross-platform mobile experience.',
+      'Check available spaces and follow an active parking timer. Supabase handles sign-in and real-time updates.',
     tags: ['.NET MAUI', 'Supabase', 'C#', 'Cross-platform'],
     demoUrl: 'https://youtu.be/RI6kMXlcTUk',
     screenshots: [parkingSession, parkingSpaces],

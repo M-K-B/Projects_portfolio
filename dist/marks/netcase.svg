@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>NetCase</title>
+  <rect width="80" height="80" rx="20" fill="#a6f4d7"/>
+  <path d="M20 57V25q0-8 6-2l28 34q6 6 6-2V23" fill="none" stroke="#103f3b" stroke-width="10" stroke-linejoin="round"/>
+  <g stroke="#103f3b" stroke-width="5" fill="#fff9dc">
+    <circle cx="20" cy="57" r="7"/><circle cx="60" cy="23" r="7"/>
+  </g>
+</svg>

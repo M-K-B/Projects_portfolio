@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Currency API</title>
+  <rect width="80" height="80" rx="20" fill="#282738"/>
+  <path d="M18 35Q19 17 40 17h7v-7l16 11-16 12v-8h-8q-9 0-13 10z" fill="#ffce73"/>
+  <path d="M62 45Q61 63 40 63h-7v7L17 59l16-12v8h8q9 0 13-10z" fill="#a8d9ff"/>
+  <circle cx="40" cy="40" r="7" fill="#fff3da"/>
+</svg>

@@ -1,7 +1,7 @@
 import { drawGraduation, graduationDuration } from './graduationScene.js';
 
 // Artwork and timed routines adapted from Michael at work pixel (3).html.
-const durations = { river: 12.6, collect: 15, grad: graduationDuration };
+const durations = { river: 12.6, collect: 15, grad: graduationDuration, study: 11 };
 export const sceneDuration = (key) => durations[key] ?? 8;
 
 export function createPixelScene(C) {
@@ -44,6 +44,7 @@ export function createPixelScene(C) {
     R: '##. #.# ##. #.# #.#',
     T: '### .#. .#. .#. .#.',
     U: '#.# #.# #.# #.# ###',
+    V: '#.# #.# #.# #.# .#.',
     W: '#.# #.# #.# ### #.#',
     Y: '#.# #.# .#. .#. .#.',
     '/': '..# ..# .#. #.. #..',
@@ -685,13 +686,13 @@ export function createPixelScene(C) {
       txt(w, x + 2, y + 1, '#ffffff');
     });
   }
-  function codeFront(t) {
+  function codeFront(t, height = 11) {
     r(48, 75, 64, 3, '#eae7e1');
     r(48, 78, 64, 1, '#b9b6b0');
     r(51, 79, 2, 21, '#2a2f33');
     r(107, 79, 2, 21, '#2a2f33');
-    seg(71, 64, 18, 11, '#b8bdc3');
-    r(71, 64, 18, 1, '#d5d9dd');
+    if (height) seg(71, 75 - height, 18, height, '#b8bdc3');
+    r(71, 75 - height, 18, 1, '#d5d9dd');
     r(69, 75, 22, 1, '#9ea4ab');
     seg(98, 70, 4, 5, '#ffffff');
     r(103, 71, 1, 3, '#ffffff');
@@ -706,7 +707,40 @@ export function createPixelScene(C) {
     }
   }
 
+  function commute(t) {
+    r(0, 0, W, H, '#253751');
+    for (const [x, y] of stars) px(x, y % 42, '#a7c9cb');
+    circ(126, 22, 9, '#ffde9b');
+    r(0, 44, W, 30, '#b87969');
+    for (let i = 0; i < 25; i++) {
+      const y = 36 + (i * 7) % 19;
+      const building = i * 8 - 27 * Math.min(1, t / 4);
+      r(building, y, 9, 74 - y, '#39485a');
+      for (let j = y + 3; j < 64; j += 5) r(building + 2, j, 3, 2, '#ebac74');
+    }
+    r(0, 68, W, 32, '#192a36');
+    r(0, 73, W, 2, '#b6c8c4');
+    for (let i = 0; i < 160; i += 6) r(i, 75, 4, 2, '#71594e');
+    const x = 4 + 101 * (1 - Math.cos(Math.PI * Math.min(1, t / 4))) / 2;
+    for (let i = 0; i < 3; i++) {
+      const left = x + i * 16;
+      r(left, 58, 15, 12, '#eee1ca');
+      r(left, 66, 15, 3, '#e47554');
+      for (let j = 0; j < 3; j++) r(left + 2 + j * 4, 60, 3, 4, '#25495c');
+      for (const wheel of [3, 11]) circ(Math.round(left + wheel), 71, 2, '#080f1a');
+    }
+    r(x + 47, 62, 2, 8, '#e47554');
+    r(x + 49, 66, 2, 3, '#ffdf87');
+    r(2, 81, 37, 13, '#fae4b9');
+    r(128, 81, 30, 13, '#fae4b9');
+    txt('COVENTRY', 5, 85, '#192a36');
+    txt('LONDON', 131, 85, '#192a36');
+    r(43, 87, 82, 1, '#7aa5a2');
+    circ(Math.round(43 + (x - 4) * .8), 87, 2, '#ffdf87');
+  }
+
   function study(t, f) {
+    if (t >= 6) return commute(t - 6);
     r(0, 0, W, H, '#435555');
     r(0, 73, W, 27, '#9f785b');
     for (let y = 76; y < H; y += 6) r(0, y, W, 1, '#8d674f');
@@ -748,6 +782,12 @@ export function createPixelScene(C) {
   // A frame is a pure function of level and playback time, including still mode.
   return (level, time) => {
     const f = Math.floor(time * 12);
+    if (level === 'signoff') {
+      C.clearRect(0, 0, W, H);
+      drawMe(68, 51, 'code', f, time);
+      codeFront(time, Math.round(11 * Math.min(1, Math.max(0, 3 - time))));
+      return;
+    }
     tkN = 42 + (Math.floor(time / 2.6) % 958);
     prog = (total * 0.3 + f * 3) % (total + 30);
     if (level === 'study') study(time, f);

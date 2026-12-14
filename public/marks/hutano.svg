@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Hutano</title>
+  <rect width="80" height="80" rx="20" fill="#c7f48b"/>
+  <path d="m18 58 9-36m26 36 9-36" stroke="#15483e" stroke-width="12" stroke-linecap="round"/>
+  <path d="M20 43h10l8-11 5 17 7-10h9" fill="none" stroke="#15483e" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="62" cy="22" r="3.3" fill="#fffde5"/>
+</svg>

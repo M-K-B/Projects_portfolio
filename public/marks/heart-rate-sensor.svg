@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Heart Rate Sensor</title>
+  <rect width="80" height="80" rx="20" fill="#622635"/>
+  <path d="M40 65C-11 31 26 4 40 24 54 4 91 31 40 65" fill="#ff8981"/>
+  <path d="M10 41h20l6-11 7 20 5-9h22" stroke="#622635" stroke-width="5" stroke-linejoin="round" fill="none"/>
+  <circle cx="64" cy="41" r="4" fill="#ffefd6"/>
+</svg>

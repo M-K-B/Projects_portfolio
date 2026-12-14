@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <title>Parking</title>
+  <rect width="80" height="80" rx="20" fill="#204aab"/>
+  <path d="M40 69S16 49 16 34a24 24 0 0 1 48 0c0 15-24 35-24 35" fill="#c3eaff"/>
+  <path d="M31 49V22h12a10 10 0 0 1 0 20h-5v7zm7-14h5a3 3 0 0 0 0-6h-5z" fill="#204aab" fill-rule="evenodd"/>
+</svg>
