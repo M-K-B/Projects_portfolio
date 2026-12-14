@@ -101,7 +101,6 @@ function Introduction() {
             <a className="text-link" href="#journey">
               My journey
             </a>
-            <a className="text-link" href={`${import.meta.env.BASE_URL}Michael-Bradshaw-CV.pdf`} download>Download CV ↓</a>
           </div>
         </div>
         <figure className="portrait">
@@ -241,9 +240,7 @@ function Contact() {
             {email} ↗
           </a>
           <button className="text-link" onClick={copyEmail} aria-live="polite">{copyLabel}</button>
-          <a className="text-link" href={`${import.meta.env.BASE_URL}Michael-Bradshaw-CV.pdf`} download>Download CV (PDF) ↓</a>
         </div>
-        <p className="print-only">{email} · github.com/M-K-B · South London, UK</p>
         <div className="channels">
           {[
             ['GitHub', 'github.com/M-K-B'],

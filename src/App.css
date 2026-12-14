@@ -1001,7 +1001,6 @@ footer .wrap {
     scroll-behavior: auto;
   }
 }
-.print-only { display: none; }
 .masthead nav a { position: relative; }
 .masthead nav a::after { content: ''; position: absolute; inset: auto 0 -5px; height: 1px; transform: scaleX(0); background: currentColor; }
 .masthead nav [aria-current] { color: var(--accent); }
@@ -1186,30 +1185,4 @@ footer .wrap {
   .tile-lead h3 { font-size: clamp(3rem,17vw,4.5rem); }
   .intro-links .action { width: 100%; }
   .intro-links { justify-content: space-between; }
-}
-@media print {
-  .engineering { display: none; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  @page { margin: 16mm; }
-  :root { color-scheme: light !important; font-size: 10pt; }
-  .masthead, .skip, footer, .portrait, .intro-links, .eyebrow, .lede strong::before,
-  .section-heading, .scene-figure, .timeline, .library, .bio, .contact-grid > div, .channels { display: none; }
-  main { display: flex; flex-direction: column; }
-  .contact { order: -1; border-top: none; color: #345247; font-family: var(--mono); font-size: 9pt; }
-  .contact .contact-grid { display: block; }
-  .contact .print-only { color: #345247; font-size: 9pt; margin: 0 0 .6rem; }
-  .wrap, .journey-spread, .print-only, .intro-copy { display: block; width: 100%; margin: 0; }
-  .intro-spread, .experience, .profile, .contact { padding: 0; }
-  .experience, .contact, .introduction, .profile { background: white; color: black; }
-  .intro-copy h1, .skills h2, .journey-spread h2 { font-size: 21pt; margin: 1rem 0 .5rem; }
-  .intro-copy h1 { font-size: 36pt; }
-  .intro-copy br { display: none; }
-  .intro-copy em { margin-left: .2em; }
-  .lede { max-width: none; padding-bottom: 1rem; }
-  .print-only p { margin-top: 1rem; }
-  .skills dl > div { padding: .3rem 0; }
-  .skills dt { display: inline-block; width: 12rem; }
-  .skills dd, .skills dd span { display: inline; }
-  .skills dd svg { display: none; }
-  .skills dd span + span::before { content: ' / '; }
 }

@@ -151,16 +151,6 @@ export default function PixelJourney() {
           <p>From helping passengers board on the Thames to building software at IKEA. Select a stop to explore my journey.</p>
         </header>
         <div className="journey-spread">
-          <div className="print-only">
-            <h2>Experience &amp; education</h2>
-            {[...employment].reverse().concat('grad').map(id => (
-              <p key={id}><strong>{scenes[id].org} · {id === 'grad' ? 'BSc Computing' : scenes[id].title} · {id === 'grad' ? scenes.study.period : scenes[id].period}</strong><br />{scenes[id].story}</p>
-            ))}
-            <h2>Selected projects</h2>
-            <p><strong>NetCase · C#, React, PostgreSQL</strong><br />Case management, postcode routing and live driver tracking with SignalR and Mapbox. <a href="https://netcase.michaelbradshaw.dev/">netcase.michaelbradshaw.dev</a></p>
-            <p><strong>Lift Log, Cal Note &amp; Hutano · TypeScript, React Native, Convex</strong><br />Three connected mobile apps for training, nutrition and outdoor activity with a shared account.</p>
-            <p><strong>RightBudget · SwiftUI</strong><br />A native iOS app for planning bills, comparing debt strategies and calculating available spending.</p>
-          </div>
           <figure className="scene-figure">
             <div className="scene-heading">
               <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
